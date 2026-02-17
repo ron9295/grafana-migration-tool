@@ -1,0 +1,34 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: default-alerts
+    folder: ''
+    interval: 1m
+    rules:
+      - uid: alert-rule-001
+        title: High Instance Count Alert
+        condition: A
+        data:
+          - refId: A
+            queryType: ''
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus-source
+            model:
+              expr: 'sum(up{env="prod", region="us-east"}) > 0'
+              refId: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+        noDataState: NoData
+        execErrState: Alerting
+        for: 1m
+        annotations:
+          __dashboardUid__: sample-dash-001
+          __panelId__: "1"
+          description: "Alert when instance count is high"
+          summary: "Instance count alert for production"
+        labels:
+          severity: warning
+          team: backend

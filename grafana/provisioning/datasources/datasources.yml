@@ -1,0 +1,24 @@
+apiVersion: 1
+
+datasources:
+  - name: prometheus-source
+    type: prometheus
+    access: proxy
+    url: http://demo.robustperception.io:9090
+    isDefault: true
+    editable: true
+    uid: prometheus-source
+    jsonData:
+      httpMethod: POST
+      timeInterval: 30s
+
+  - name: prometheus-destination
+    type: prometheus
+    access: proxy
+    url: http://demo.robustperception.io:9090
+    isDefault: false
+    editable: true
+    uid: prometheus-destination
+    jsonData:
+      httpMethod: POST
+      timeInterval: 30s

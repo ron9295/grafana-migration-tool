@@ -1,0 +1,22 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: Slack-Old
+    receivers:
+      - uid: slack-old-receiver
+        type: slack
+        settings:
+          url: https://hooks.slack.com/services/EXAMPLE/OLD/WEBHOOK
+          text: "{{ template \"default.message\" . }}"
+        disableResolveMessage: false
+
+  - orgId: 1
+    name: Webhook-New
+    receivers:
+      - uid: webhook-new-receiver
+        type: webhook
+        settings:
+          url: https://webhook.site/#!/example-new-webhook
+          httpMethod: POST
+        disableResolveMessage: false

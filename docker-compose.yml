@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # FastAPI Migration Tool
+  api:
+    build: .
+    container_name: grafana-migration-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - grafana
+    networks:
+      - grafana-network
+
+  # Grafana Instance
+  grafana:
+    image: grafana/grafana:10.3.0
+    container_name: grafana-instance
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_INSTALL_PLUGINS=
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - grafana-storage:/var/lib/grafana
+    networks:
+      - grafana-network
+
+networks:
+  grafana-network:
+    driver: bridge
+
+volumes:
+  grafana-storage:
